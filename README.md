@@ -19,7 +19,7 @@ dropped as soon as a release of The Lounge includes it.
 
 Every patch edits the installed JavaScript and stops the build if the code it
 expects is no longer there, so an upstream change can't silently drop a fix.
-[`patches/verify.js`](patches/verify.js) then opens a fresh database through The
+[`patches/verify-sqlite.js`](patches/verify-sqlite.js) then opens a fresh database through The
 Lounge's own storage code and fails the build unless it is in WAL mode and has
 the index. [`patches/verify-keep-nick.js`](patches/verify-keep-nick.js) drives the
 patched nick code with stand-ins for the IRC connection and fails the build
