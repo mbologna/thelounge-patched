@@ -65,4 +65,5 @@ patchFile(findFile('irc-framework', 'src/connection.js'), 'kiwiirc/irc-framework
             '                should_reconnect = true;',
             '            } else {',
         ].join('\n')
-    );});
+    );
+});
