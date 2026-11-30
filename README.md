@@ -42,6 +42,12 @@ new version would make it impossible to go back to the official image. The
 index uses the same name as #5158's migration, which skips it once released.
 WAL mode is stored in the database file and stays after you switch back.
 
+In WAL mode, recent messages can sit in `logs/<user>.sqlite3-wal` until SQLite
+copies them into the database file. A backup that copies only
+`logs/<user>.sqlite3` while The Lounge runs can miss them: back up with
+`sqlite3 logs/<user>.sqlite3 ".backup <file>"` or `VACUUM INTO`, or copy the
+`-wal` file along with it.
+
 ## Usage
 
 ```sh
