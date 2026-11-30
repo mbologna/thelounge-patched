@@ -77,10 +77,11 @@ When the table above is empty. For #413 that takes more than a merge: The Lounge
 pins irc-framework to a git commit in its `package.json`
 (`github:kiwiirc/irc-framework#9578e59` in v4.5.2), not to a version range.
 
-None can be dropped yet (checked 2026-11-23):
+None can be dropped yet (checked 2026-11-30):
 
 - irc-framework merged #413 on 2026-11-19, but The Lounge still pins an older
-  commit on the `max/05-01-ircv3` branch, which it needs for multiline; the
+  commit on the `max/05-01-ircv3` branch, which it needs for multiline
+  (`807fa50` in v4.6.0-pre.2, from 2026-09-08, still without #413); the
   pin bump is asked in
   [thelounge#5177](https://github.com/thelounge/thelounge/issues/5177)
   ([#45](https://github.com/mbologna/thelounge-patched/issues/45)).
@@ -96,6 +97,13 @@ None can be dropped yet (checked 2026-11-23):
 - The Lounge still opens query windows for services; pull request
   [thelounge#5176](https://github.com/thelounge/thelounge/pull/5176)
   ([#49](https://github.com/mbologna/thelounge-patched/issues/49)).
+- The Lounge still stores and notifies a message replayed with a `msgid` it
+  already holds; pull request
+  [thelounge#5178](https://github.com/thelounge/thelounge/pull/5178)
+  ([#59](https://github.com/mbologna/thelounge-patched/issues/59)).
+- The Lounge's notification titles still don't name the network; pull request
+  [thelounge#5179](https://github.com/thelounge/thelounge/pull/5179)
+  ([#60](https://github.com/mbologna/thelounge-patched/issues/60)).
 
 ## Related projects
 
