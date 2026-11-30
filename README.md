@@ -19,7 +19,7 @@ dropped as soon as a release of The Lounge includes it.
 
 Every patch edits the installed JavaScript and stops the build if the code it
 expects is no longer there, so an upstream change can't silently drop a fix.
-[`patches/verify.js`](patches/verify.js) then opens a fresh database through The
+[`patches/verify-sqlite.js`](patches/verify-sqlite.js) then opens a fresh database through The
 Lounge's own storage code and fails the build unless it is in WAL mode and has
 the index. [`patches/verify-keep-nick.js`](patches/verify-keep-nick.js) drives the
 patched nick code with stand-ins for the IRC connection and fails the build
@@ -32,12 +32,21 @@ stored and notified once, and
 [`patches/verify-notification-network.js`](patches/verify-notification-network.js)
 checks the Web Push title with one and two networks, syntax-checks the patched client
 bundle and runs the code inserted into it.
+[`patches/verify-reconnect.js`](patches/verify-reconnect.js) drives irc-framework's
+connection with a stand-in socket and fails the build unless a failed first connect
+or registration retries and an aKill does not.
 
 The two SQLite patches don't add a schema migration. The Lounge refuses to start
 on a database whose schema version is newer than its own, so a migration with a
 new version would make it impossible to go back to the official image. The
 index uses the same name as #5158's migration, which skips it once released.
 WAL mode is stored in the database file and stays after you switch back.
+
+In WAL mode, recent messages can sit in `logs/<user>.sqlite3-wal` until SQLite
+copies them into the database file. A backup that copies only
+`logs/<user>.sqlite3` while The Lounge runs can miss them: back up with
+`sqlite3 logs/<user>.sqlite3 ".backup <file>"` or `VACUUM INTO`, or copy the
+`-wal` file along with it.
 
 ## Usage
 
@@ -77,10 +86,11 @@ When the table above is empty. For #413 that takes more than a merge: The Lounge
 pins irc-framework to a git commit in its `package.json`
 (`github:kiwiirc/irc-framework#9578e59` in v4.5.2), not to a version range.
 
-None can be dropped yet (checked 2026-11-23):
+None can be dropped yet (checked 2026-11-30):
 
 - irc-framework merged #413 on 2026-11-19, but The Lounge still pins an older
-  commit on the `max/05-01-ircv3` branch, which it needs for multiline; the
+  commit on the `max/05-01-ircv3` branch, which it needs for multiline
+  (`807fa50` in v4.6.0-pre.2, from 2026-09-08, still without #413); the
   pin bump is asked in
   [thelounge#5177](https://github.com/thelounge/thelounge/issues/5177)
   ([#45](https://github.com/mbologna/thelounge-patched/issues/45)).
@@ -96,6 +106,13 @@ None can be dropped yet (checked 2026-11-23):
 - The Lounge still opens query windows for services; pull request
   [thelounge#5176](https://github.com/thelounge/thelounge/pull/5176)
   ([#49](https://github.com/mbologna/thelounge-patched/issues/49)).
+- The Lounge still stores and notifies a message replayed with a `msgid` it
+  already holds; pull request
+  [thelounge#5178](https://github.com/thelounge/thelounge/pull/5178)
+  ([#59](https://github.com/mbologna/thelounge-patched/issues/59)).
+- The Lounge's notification titles still don't name the network; pull request
+  [thelounge#5179](https://github.com/thelounge/thelounge/pull/5179)
+  ([#60](https://github.com/mbologna/thelounge-patched/issues/60)).
 
 ## Related projects
 

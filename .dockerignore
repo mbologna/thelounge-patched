@@ -1,7 +1,3 @@
-.git
-.gitignore
-.dockerignore
-.github
-renovate.json
-LICENSE
-README.md
+# Only patches/ is used, through a bind mount in the Dockerfile.
+*
+!patches

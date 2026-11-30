@@ -40,6 +40,18 @@ jobs:
     with:
       image_name: thelounge-patched
       publish: release
+      # Start the patched server and fetch the client bundle it serves: the
+      # build fails unless The Lounge boots and serves the patched client.
+      smoke_cmd: |
+        thelounge start >"$THELOUNGE_HOME/smoke.log" 2>&1 &
+        for _ in $(seq 60); do
+          page=$(wget -qO- http://127.0.0.1:9000/ 2>/dev/null) && break
+          sleep 1
+        done
+        bundle=$(printf '%s' "$page" | grep -o 'assets/index-[^"]*[.]js' | head -1)
+        [ -n "$bundle" ] \
+          && wget -qO- "http://127.0.0.1:9000/$bundle" | grep -q 'thelounge-patched:notification-network' \
+          || { cat "$THELOUNGE_HOME/smoke.log"; exit 1; }
     secrets: inherit
 
   # Monday's schedule tags vX.Y.Z when a feat, fix, perf, revert or breaking commit
