@@ -36,6 +36,14 @@ bundle and runs the code inserted into it.
 connection with a stand-in socket and fails the build unless a failed first connect
 or registration retries and an aKill does not.
 
+The image also upgrades dependencies whose fixed versions The Lounge 4.5.2 doesn't
+ship yet (security fixes; see the Dockerfile for the list). Each fixed package
+replaces the installed copy, with its own dependencies nested under it, and
+[`patches/verify-deps.js`](patches/verify-deps.js) fails the build unless every one
+resolves to the fixed version and still works the way The Lounge calls it: link
+detection, a file upload, a client certificate, a JSON request and the socket.io
+handshake.
+
 The two SQLite patches don't add a schema migration. The Lounge refuses to start
 on a database whose schema version is newer than its own, so a migration with a
 new version would make it impossible to go back to the official image. The
@@ -91,6 +99,11 @@ pins irc-framework to a git commit in its `package.json`
 (`github:kiwiirc/irc-framework#9578e59` in v4.5.2), not to a version range.
 
 None can be dropped yet (checked 2026-11-30):
+
+- The dependency upgrades in the Dockerfile: drop each once a The Lounge release
+  ships that version or newer (linkify-it 5.0.2, node-forge 1.4.0 and lodash
+  4.18.1 are on its main branch since 4.6.0-pre; node-forge 1.4.0 still leaves
+  some of the CVEs 1.4.3 fixes).
 
 - irc-framework merged #413 on 2026-11-19, but The Lounge still pins an older
   commit on the `max/05-01-ircv3` branch, which it needs for multiline

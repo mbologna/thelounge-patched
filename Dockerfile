@@ -5,6 +5,30 @@ USER root
 # Alpine's security fixes published since the upstream image was built.
 RUN apk upgrade --no-cache
 
+# Security fixes in The Lounge's dependencies that v4.5.2 doesn't ship yet.
+# Upstream pins the vulnerable versions; linkify-it 5, node-forge 1.4 and lodash
+# 4.18 are already on its main branch (4.6.0-pre) with no code changes. Each
+# package is installed on its own and replaces the copy in yarn's global
+# node_modules; whatever it depends on stays nested under it, so no other
+# package sees a new version. verify-deps.js checks the versions and drives
+# each one the way The Lounge does. Drop an entry once a The Lounge release
+# ships that version or newer.
+RUN set -eu; \
+    G=/usr/local/share/.config/yarn/global/node_modules; \
+    for spec in @fastify/busboy@3.2.5 body-parser@1.20.9 engine.io@6.6.11 linkify-it@5.0.2 \
+                lodash@4.18.1 node-forge@1.4.3 path-to-regexp@0.1.13 ws@8.23.0; do \
+        name=${spec%@*}; dir=/root/deps/${name#@}; \
+        npm install --prefix "$dir" --omit=dev --no-package-lock --no-audit --no-fund \
+            --ignore-scripts --loglevel=error "$spec"; \
+        rm -rf "$G/$name"; mv "$dir/node_modules/$name" "$G/$name"; \
+        rm -rf "$dir/node_modules/.bin" "$dir/node_modules/.package-lock.json"; \
+        find "$dir/node_modules" -mindepth 1 -maxdepth 1 -type d -empty -delete; \
+        if [ -n "$(ls -A "$dir/node_modules")" ]; then \
+            mkdir -p "$G/$name/node_modules" && mv "$dir/node_modules"/* "$G/$name/node_modules/"; \
+        fi; \
+    done; \
+    rm -rf /root/deps /root/.npm
+
 # One script per upstream PR (open, or still to be drafted): see patches/ and
 # the table in README.md. Every patch script runs first, and each fails the
 # build if the code it edits changed upstream; then every verify-*.js checks
