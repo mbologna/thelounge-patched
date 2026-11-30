@@ -52,8 +52,12 @@ copies them into the database file. A backup that copies only
 
 ```sh
 docker run -d -p 9000:9000 -v thelounge:/var/opt/thelounge \
-  ghcr.io/mbologna/thelounge-patched:1.0.0
+  ghcr.io/mbologna/thelounge-patched:<version>
 ```
+
+`<version>` is the newest [release](https://github.com/mbologna/thelounge-patched/releases)
+without the `v` and the `+up…` part (`2.0.0` for `v2.0.0+up4.5.2`); see
+[Versioning](#versioning) for the tags.
 
 Install plugins and themes into the volume, the same way as with the official
 image (`thelounge install <package>`). The image doesn't bundle any, because
