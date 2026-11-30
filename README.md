@@ -32,6 +32,9 @@ stored and notified once, and
 [`patches/verify-notification-network.js`](patches/verify-notification-network.js)
 checks the Web Push title with one and two networks, syntax-checks the patched client
 bundle and runs the code inserted into it.
+[`patches/verify-reconnect.js`](patches/verify-reconnect.js) drives irc-framework's
+connection with a stand-in socket and fails the build unless a failed first connect
+or registration retries and an aKill does not.
 
 The two SQLite patches don't add a schema migration. The Lounge refuses to start
 on a database whose schema version is newer than its own, so a migration with a
