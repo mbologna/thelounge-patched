@@ -12,10 +12,12 @@ RUN apk upgrade --no-cache
 # node_modules; whatever it depends on stays nested under it, so no other
 # package sees a new version. verify-deps.js checks the versions and drives
 # each one the way The Lounge does. Drop an entry once a The Lounge release
-# ships that version or newer.
+# ships that version or newer. engine.io 6.6.12 (CVE-2026-137200) went in on
+# 2026-12-02, at 13 days a day short of the usual 14-day minimum age, so its
+# fix and 2.0.2's ship in one TheLounge restart instead of two.
 RUN set -eu; \
     G=/usr/local/share/.config/yarn/global/node_modules; \
-    for spec in @fastify/busboy@3.2.5 body-parser@1.20.9 engine.io@6.6.11 linkify-it@5.0.2 \
+    for spec in @fastify/busboy@3.2.5 body-parser@1.20.9 engine.io@6.6.12 linkify-it@5.0.2 \
                 lodash@4.18.1 node-forge@1.4.3 path-to-regexp@0.1.13 ws@8.23.0; do \
         name=${spec%@*}; dir=/root/deps/${name#@}; \
         npm install --prefix "$dir" --omit=dev --no-package-lock --no-audit --no-fund \
