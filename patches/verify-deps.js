@@ -35,7 +35,7 @@ const fixed = [
     [thelounge, 'node-forge', '1.4.1'],
     [express, 'body-parser', '1.20.9'],
     [express, 'path-to-regexp', '0.1.13'],
-    [socketio, 'engine.io', '6.6.7'],
+    [socketio, 'engine.io', '6.6.12'],
     [engineio, 'ws', '8.23.0'],
     [thelounge, 'ws', '8.23.0'],
 ];
