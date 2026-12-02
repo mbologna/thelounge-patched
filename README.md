@@ -98,12 +98,13 @@ When the table above is empty. For #413 that takes more than a merge: The Lounge
 pins irc-framework to a git commit in its `package.json`
 (`github:kiwiirc/irc-framework#9578e59` in v4.5.2), not to a version range.
 
-None can be dropped yet (checked 2026-11-30):
+None can be dropped yet (checked 2026-12-02):
 
 - The dependency upgrades in the Dockerfile: drop each once a The Lounge release
   ships that version or newer (linkify-it 5.0.2, node-forge 1.4.0 and lodash
   4.18.1 are on its main branch since 4.6.0-pre; node-forge 1.4.0 still leaves
-  some of the CVEs 1.4.3 fixes).
+  some of the CVEs 1.4.3 fixes). engine.io's nested ws 8.23.0 goes once an
+  engine.io release allows ws 8.23 (6.6.12 still pins ~8.21.0).
 
 - irc-framework merged #413 on 2026-11-19, but The Lounge still pins an older
   commit on the `max/05-01-ircv3` branch, which it needs for multiline
