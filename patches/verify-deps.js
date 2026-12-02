@@ -36,8 +36,8 @@ const fixed = [
     [express, 'body-parser', '1.20.9'],
     [express, 'path-to-regexp', '0.1.13'],
     [socketio, 'engine.io', '6.6.7'],
-    [engineio, 'ws', '8.21.0'],
-    [thelounge, 'ws', '8.21.0'],
+    [engineio, 'ws', '8.23.0'],
+    [thelounge, 'ws', '8.23.0'],
 ];
 const parts = (v) => v.split('.').map(Number);
 const older = (a, b) => {

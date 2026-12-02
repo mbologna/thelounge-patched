@@ -27,6 +27,14 @@ RUN set -eu; \
             mkdir -p "$G/$name/node_modules" && mv "$dir/node_modules"/* "$G/$name/node_modules/"; \
         fi; \
     done; \
+    # engine.io pins ws ~8.21.0, a line with no fixed release (CVE-2026-140009 is
+    # fixed in 8.23.0), so its nested copy is replaced too; ws keeps its API across
+    # 8.x and verify-deps.js runs the socket.io handshake over it. Drop this once an
+    # engine.io release allows ws 8.23.
+    npm install --prefix /root/deps/engine.io-ws --omit=dev --no-package-lock --no-audit \
+        --no-fund --ignore-scripts --loglevel=error ws@8.23.0; \
+    rm -rf "$G/engine.io/node_modules/ws"; \
+    mv /root/deps/engine.io-ws/node_modules/ws "$G/engine.io/node_modules/ws"; \
     rm -rf /root/deps /root/.npm
 
 # One script per upstream PR (open, or still to be drafted): see patches/ and
