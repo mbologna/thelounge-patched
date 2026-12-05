@@ -36,7 +36,7 @@ jobs:
       id-token: write
       attestations: write
       security-events: write
-    uses: mbologna/.github/.github/workflows/docker-ci.yml@12290f80688721504108e80f635adcd1b1f8659f # main
+    uses: mbologna/.github/.github/workflows/docker-ci.yml@aa41af695c76fa584c2cdca351d4834f2027234a # main
     with:
       image_name: thelounge-patched
       publish: release
@@ -64,7 +64,7 @@ jobs:
     permissions:
       contents: write
       actions: write
-    uses: mbologna/.github/.github/workflows/auto-release.yml@12290f80688721504108e80f635adcd1b1f8659f # main
+    uses: mbologna/.github/.github/workflows/auto-release.yml@aa41af695c76fa584c2cdca351d4834f2027234a # main
     with:
       strategy: conventional
       image: ghcr.io/mbologna/thelounge-patched
