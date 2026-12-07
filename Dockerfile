@@ -39,6 +39,31 @@ RUN set -eu; \
     mv /root/deps/engine.io-ws/node_modules/ws "$G/engine.io/node_modules/ws"; \
     rm -rf /root/deps /root/.npm
 
+# The plugin and theme, built in. The volume on /var/opt/thelounge hides
+# anything under it, so they go to /usr/local/lib/thelounge/packages, which
+# thelounge-system-packages.js makes The Lounge load as well (the copy here wins
+# over one of the same name in the volume). `thelounge install` fills it the way
+# it fills the volume, with its own yarn and --ignore-scripts, against a scratch
+# home, and fails the build if a release doesn't support this The Lounge
+# (thelounge.supports) or this Node (engines.node). verify-system-packages.js
+# then loads them. Renovate bumps the pins.
+# renovate: datasource=npm depName=thelounge-plugin-apprise-push
+ARG THELOUNGE_PLUGIN_APPRISE_PUSH_VERSION=2.0.0
+# renovate: datasource=npm depName=thelounge-theme-chat
+ARG THELOUNGE_THEME_CHAT_VERSION=1.6.0
+RUN set -eu; \
+    home=/root/thelounge-build; \
+    mkdir -p "$home"; \
+    printf 'module.exports = { prefetch: false };\n' >"$home/config.js"; \
+    for spec in "thelounge-plugin-apprise-push@$THELOUNGE_PLUGIN_APPRISE_PUSH_VERSION" \
+                "thelounge-theme-chat@$THELOUNGE_THEME_CHAT_VERSION"; do \
+        THELOUNGE_HOME="$home" thelounge install "$spec"; \
+    done; \
+    rm -rf "$home/packages/package_manager_cache"; \
+    install -d -m 0755 /usr/local/lib/thelounge; \
+    mv "$home/packages" /usr/local/lib/thelounge/packages; \
+    rm -rf "$home"
+
 # One script per upstream PR (open, or still to be drafted): see patches/ and
 # the table in README.md. Every patch script runs first, and each fails the
 # build if the code it edits changed upstream; then every verify-*.js checks
