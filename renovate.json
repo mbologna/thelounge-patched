@@ -27,9 +27,12 @@
       "commitMessagePrefix": "feat(deps)!:"
     },
     {
-      "description": "The built-in plugin and theme (the Dockerfile's ARG pins), mbologna's own packages: no stability wait, as in infra's renovate.json, which pinned them before they were built in. The 1-minute floor still posts the stability check. An update changes what the image ships, so it releases at the next Monday run: a patch as fix, a minor as feat, a major as a breaking feat (a plugin's major can change its config). The build fails on a release that doesn't support the image's The Lounge or Node (thelounge install checks thelounge.supports and engines.node), so such a PR stays red.",
+      "description": "The built-in plugin and theme (the Dockerfile's ARG pins), mbologna's own packages (matched by source URL too, so renovate-alert's age check sees an own build): no stability wait, as in infra's renovate.json, which pinned them before they were built in. The 1-minute floor still posts the stability check. An update changes what the image ships, so it releases at the next Monday run: a patch as fix, a minor as feat, a major as a breaking feat (a plugin's major can change its config). The build fails on a release that doesn't support the image's The Lounge or Node (thelounge install checks thelounge.supports and engines.node), so such a PR stays red.",
       "matchDepNames": [
         "/^thelounge-(plugin|theme)-/"
+      ],
+      "matchSourceUrls": [
+        "https://github.com/mbologna/**"
       ],
       "minimumReleaseAge": "1 minute",
       "commitMessagePrefix": "fix(deps):"
