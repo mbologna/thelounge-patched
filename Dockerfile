@@ -48,9 +48,9 @@ RUN set -eu; \
 # (thelounge.supports) or this Node (engines.node). verify-system-packages.js
 # then loads them. Renovate bumps the pins.
 # renovate: datasource=npm depName=thelounge-plugin-apprise-push
-ARG THELOUNGE_PLUGIN_APPRISE_PUSH_VERSION=2.0.0
+ARG THELOUNGE_PLUGIN_APPRISE_PUSH_VERSION=2.0.1
 # renovate: datasource=npm depName=thelounge-theme-chat
-ARG THELOUNGE_THEME_CHAT_VERSION=1.6.0
+ARG THELOUNGE_THEME_CHAT_VERSION=1.6.1
 RUN set -eu; \
     home=/root/thelounge-build; \
     mkdir -p "$home"; \
