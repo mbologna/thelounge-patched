@@ -18,7 +18,7 @@ RUN apk upgrade --no-cache
 # fix and 2.0.2's ship in one TheLounge restart instead of two.
 RUN set -eu; \
     G=/usr/local/share/.config/yarn/global/node_modules; \
-    for spec in @fastify/busboy@3.2.5 body-parser@1.20.9 engine.io@6.6.12 linkify-it@5.0.2 \
+    for spec in @fastify/busboy@3.2.5 body-parser@1.20.9 engine.io@6.6.13 linkify-it@5.0.2 \
                 lodash@4.18.1 node-forge@1.4.3 path-to-regexp@0.1.13 ws@8.23.0; do \
         name=${spec%@*}; dir=/root/deps/${name#@}; \
         npm install --prefix "$dir" --omit=dev --no-package-lock --no-audit --no-fund \
