@@ -11,7 +11,8 @@ RUN apk upgrade --no-cache
 # package is installed on its own and replaces the copy in yarn's global
 # node_modules; whatever it depends on stays nested under it, so no other
 # package sees a new version. verify-deps.js checks the versions and drives
-# each one the way The Lounge does. Drop an entry once a The Lounge release
+# each one the way The Lounge does. Renovate bumps them (patches and minors;
+# renovate.json's customManagers). Drop an entry once a The Lounge release
 # ships that version or newer. engine.io 6.6.12 (CVE-2026-137200) went in on
 # 2026-12-02, at 13 days a day short of the usual 14-day minimum age, so its
 # fix and 2.0.2's ship in one TheLounge restart instead of two.

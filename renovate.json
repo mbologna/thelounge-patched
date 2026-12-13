@@ -52,6 +52,55 @@
         "major"
       ],
       "commitMessagePrefix": "feat(deps)!:"
+    },
+    {
+      "description": "The overrides (customManagers) stay on the line The Lounge was built for: each replaces upstream's copy in place, so a major (or, below 1.0, a minor such as path-to-regexp 0.1 to 0.2) could break it. Patches and minors only, committed as fix(deps) so the image releases with them; verify-deps.js in the build drives each the way The Lounge does, so an update that breaks it stays red. Drop an override, not this rule, once a The Lounge release ships the version.",
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchDatasources": [
+        "npm"
+      ],
+      "matchDepNames": [
+        "!/^thelounge-(plugin|theme)-/"
+      ],
+      "commitMessagePrefix": "fix(deps):"
+    },
+    {
+      "description": "No majors for the overrides (see above).",
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchDatasources": [
+        "npm"
+      ],
+      "matchDepNames": [
+        "!/^thelounge-(plugin|theme)-/"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "path-to-regexp is 0.1.x in Express 4, which The Lounge uses; 0.2 and later are other APIs.",
+      "matchDepNames": [
+        "path-to-regexp"
+      ],
+      "allowedVersions": "<0.2.0"
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "The security overrides in the Dockerfile: each name@version in the loop that replaces a copy in The Lounge's global node_modules (for spec in ...), and the ws nested under engine.io (npm install ... ws@x.y.z). Without this nothing offered their fixes: engine.io 6.6.13 (CVE-2026-144306) was out 20 days before image-cve-alert found it on 2026-12-13. Only a name@x.y.z preceded by whitespace on the RUN lines matches, never the FROM digest or the ARG pins (those have their own renovate comments).",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)Dockerfile$/"
+      ],
+      "matchStrings": [
+        "(?:^|[ \\t])(?<depName>(?:@[a-z0-9-]+/)?[a-z0-9][a-z0-9._-]*)@(?<currentValue>\\d+\\.\\d+\\.\\d+)\\b"
+      ],
+      "datasourceTemplate": "npm"
     }
   ]
 }
