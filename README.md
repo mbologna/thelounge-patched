@@ -10,6 +10,7 @@ dropped as soon as a release of The Lounge includes it.
 | Patch | What it fixes | Upstream | Drop when |
 |---|---|---|---|
 | [`irc-framework-413-reconnect.js`](patches/irc-framework-413-reconnect.js) | A network whose first connection fails (DNS not ready, a network hiccup), or whose registration fails, gives up with "will not reconnect" until a manual `/connect`. With the patch it retries with backoff. A kill within 5 seconds of registering (an aKill) is still not retried. | [kiwiirc/irc-framework#413](https://github.com/kiwiirc/irc-framework/pull/413), pin bump asked in [thelounge#5177](https://github.com/thelounge/thelounge/issues/5177) | A release of The Lounge pins an irc-framework commit that includes it |
+| [`thelounge-reconnect-forever.js`](patches/thelounge-reconnect-forever.js) | The Lounge stops retrying a lost network after 30 attempts, about 1 h 50 min once the backoff reaches its 5-minute cap, and the network then stays disconnected until a manual `/connect`, even when the server is back. With the patch it keeps retrying every 5 minutes (plus jitter) for as long as the outage lasts. | None yet; a pull request that makes the limit configurable, or unlimited, is still to be written | The Lounge retries a lost network without a limit, or lets the limit be configured |
 | [`thelounge-5158-type-time-index.js`](patches/thelounge-5158-type-time-index.js) | With `deletionPolicy: "statusOnly"`, the storage cleaner's query has no matching index. On a large database it blocks the event loop for minutes every 5 minutes, and IRC traffic stops. | [thelounge/thelounge#5158](https://github.com/thelounge/thelounge/pull/5158) | A release of The Lounge includes it |
 | [`thelounge-sqlite-wal.js`](patches/thelounge-sqlite-wal.js) | The message log uses SQLite's rollback journal, where any reader blocks the writer. A backup or digest job reading the database makes The Lounge's writes fail with "database is locked", and those messages are lost. WAL mode lets readers and the writer run side by side. | [thelounge/thelounge#5175](https://github.com/thelounge/thelounge/pull/5175) (closes [#4773](https://github.com/thelounge/thelounge/issues/4773)) | The Lounge opens its database in WAL mode |
 | [`thelounge-keep-nick.js`](patches/thelounge-keep-nick.js) | When the nick is taken at connect, The Lounge appends a digit and saves that nick, so every later connect starts from it. It takes the real nick back only if the holder quits in a shared channel. With the patch the saved nick stays the configured one and The Lounge retries it every minute, backing off to every 10 minutes, and `/nick` of that same nick no longer cancels the retry. | Covered in part by the open [thelounge/thelounge#4973](https://github.com/thelounge/thelounge/pull/4973), which keeps the saved nick but reclaims it only when the holder quits or changes nick, without retrying (related: [#4350](https://github.com/thelounge/thelounge/issues/4350), [#4816](https://github.com/thelounge/thelounge/issues/4816)) | The Lounge keeps the configured nick and retries it itself |
@@ -36,6 +37,9 @@ bundle and runs the code inserted into it.
 [`patches/verify-reconnect.js`](patches/verify-reconnect.js) drives irc-framework's
 connection with a stand-in socket and fails the build unless a failed first connect
 or registration retries and an aKill does not.
+[`patches/verify-reconnect-forever.js`](patches/verify-reconnect-forever.js) builds a
+network's client as The Lounge does and fails the build unless 100 failed connects in a
+row each schedule another attempt, none more than 5 minutes away.
 [`patches/verify-system-packages.js`](patches/verify-system-packages.js) loads a stand-in
 plugin and theme from a system packages directory, with a clashing copy and a package of
 its own in the home directory, and fails the build unless each loads once, from the right
@@ -148,6 +152,8 @@ added 2026-12-07):
 - The Lounge's notification titles still don't name the network; pull request
   [thelounge#5179](https://github.com/thelounge/thelounge/pull/5179)
   ([#60](https://github.com/mbologna/thelounge-patched/issues/60)).
+- The Lounge still gives up on a lost network after 30 attempts; no pull request
+  yet ([#81](https://github.com/mbologna/thelounge-patched/issues/81)).
 - The Lounge still loads packages only from its home directory, so an image
   can't build them in; no upstream issue or pull request yet. Without this
   patch the two built-in packages wouldn't load.
