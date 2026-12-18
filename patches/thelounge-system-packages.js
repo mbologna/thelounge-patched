@@ -78,7 +78,7 @@ patchFile(findFile('thelounge', 'dist/server/plugins/packages/index.js'), UPSTRE
             '    const packages = getEnabledPackages(packageJson);',
             '    packages.forEach((packageName) => {',
             '        if (systemPackages.includes(packageName)) {',
-            '            log_1.default.info(`Package ${chalk_1.default.bold(packageName)} is built into the image (${config_1.default.getSystemPackagesPath()}); the copy in ${config_1.default.getPackagesPath()} is not loaded`);',
+            '            log_1.default.info(`Package ${packageName} is built into the image (${config_1.default.getSystemPackagesPath()}); the copy in ${config_1.default.getPackagesPath()} is not loaded`);',
             '            return;',
             '        }',
             '        loadPackage(packageName);',
