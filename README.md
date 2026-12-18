@@ -155,8 +155,9 @@ added 2026-12-07):
 - The Lounge still gives up on a lost network after 30 attempts; no pull request
   yet ([#81](https://github.com/mbologna/thelounge-patched/issues/81)).
 - The Lounge still loads packages only from its home directory, so an image
-  can't build them in; no upstream issue or pull request yet. Without this
-  patch the two built-in packages wouldn't load.
+  can't build them in; no upstream issue or pull request yet
+  ([#84](https://github.com/mbologna/thelounge-patched/issues/84)). Without
+  this patch the two built-in packages wouldn't load.
 
 ## Related projects
 
