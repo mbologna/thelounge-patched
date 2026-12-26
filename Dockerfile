@@ -18,8 +18,8 @@ RUN apk upgrade --no-cache
 # fix and 2.0.2's ship in one TheLounge restart instead of two.
 RUN set -eu; \
     G=/usr/local/share/.config/yarn/global/node_modules; \
-    for spec in @fastify/busboy@3.2.7 body-parser@1.20.9 engine.io@6.6.13 linkify-it@5.0.2 \
-                lodash@4.18.1 node-forge@1.4.4 path-to-regexp@0.1.13 ws@8.23.2; do \
+    for spec in @fastify/busboy@3.2.7 body-parser@1.20.9 engine.io@6.6.13 linkify-it@5.0.4 \
+                lodash@4.18.1 node-forge@1.4.5 path-to-regexp@0.1.13 ws@8.23.4; do \
         name=${spec%@*}; dir=/root/deps/${name#@}; \
         npm install --prefix "$dir" --omit=dev --no-package-lock --no-audit --no-fund \
             --ignore-scripts --loglevel=error "$spec"; \
@@ -41,9 +41,9 @@ RUN set -eu; \
 # (thelounge.supports) or this Node (engines.node). verify-system-packages.js
 # then loads them. Renovate bumps the pins.
 # renovate: datasource=npm depName=thelounge-plugin-apprise-push
-ARG THELOUNGE_PLUGIN_APPRISE_PUSH_VERSION=2.0.2
+ARG THELOUNGE_PLUGIN_APPRISE_PUSH_VERSION=2.0.3
 # renovate: datasource=npm depName=thelounge-theme-chat
-ARG THELOUNGE_THEME_CHAT_VERSION=1.6.2
+ARG THELOUNGE_THEME_CHAT_VERSION=1.6.3
 RUN set -eu; \
     home=/root/thelounge-build; \
     mkdir -p "$home"; \
